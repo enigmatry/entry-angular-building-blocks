@@ -29,45 +29,45 @@ export class ComplexFormlyFormValidationExampleComponent {
     {
       type: 'field-set',
       key: 'personalInfo',
-      templateOptions: { label: 'Personal Info' },
+      props: { label: 'Personal Info' },
       fieldGroup: [
         {
           key: 'firstName',
           type: 'input',
-          templateOptions: { label: 'First name', required: true }
+          props: { label: 'First name', required: true }
         },
         {
           key: 'lastName',
           type: 'input',
-          templateOptions: { label: 'Last name', required: true }
+          props: { label: 'Last name', required: true }
         }
       ]
     },
     {
       type: 'field-set',
       key: 'partnerInfo',
-      templateOptions: { label: 'Partner Info' },
+      props: { label: 'Partner Info' },
       fieldGroup: [
         {
           key: 'firstName',
           type: 'input',
-          templateOptions: { label: 'First name', required: true }
+          props: { label: 'First name', required: true }
         },
         {
           key: 'lastName',
           type: 'input',
-          templateOptions: { label: 'Last name', required: true }
+          props: { label: 'Last name', required: true }
         }
       ]
     },
     {
       key: 'children',
       type: 'repeat-name',
-      templateOptions: { label: 'Children' },
+      props: { label: 'Children' },
       fieldArray: {
         key: 'name',
         type: 'input',
-        templateOptions: { label: 'Name', required: true }
+        props: { label: 'Name', required: true }
       }
     }
   ];

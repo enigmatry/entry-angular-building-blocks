@@ -22,12 +22,12 @@ export class FormlyFormValidationExampleComponent {
     {
       key: 'firstName',
       type: 'input',
-      templateOptions: { label: 'First name', required: true, minLength: 3 }
+      props: { label: 'First name', required: true, minLength: 3 }
     },
     {
       key: 'lastName',
       type: 'input',
-      templateOptions: { label: 'Last name', required: true, minLength: 3 }
+      props: { label: 'Last name', required: true, minLength: 3 }
     }
   ];
   readonly validationResult = signal<IValidationProblemDetails | undefined>(undefined);

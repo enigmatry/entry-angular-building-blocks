@@ -12,7 +12,7 @@ export class InputExampleComponent {
       key: 'name',
       type: 'input',
       className: `entry-name-field entry-input`,
-      templateOptions: {
+      props: {
         label: `Name`,
         placeholder: `Name`
       }

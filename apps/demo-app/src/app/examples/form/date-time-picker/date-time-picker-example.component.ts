@@ -12,7 +12,7 @@ export class DateTimePickerExampleComponent {
       key: 'expiresOn',
       type: 'datetimepicker',
       className: `entry-expires-on-field entry-datepicker`,
-      templateOptions: {
+      props: {
         label: `Expires on`,
         placeholder: `Expires on`,
         description: ``,
