@@ -12,7 +12,7 @@ export class TextareaExampleComponent {
       key: 'description',
       type: 'textarea',
       className: `entry-description-field entry-textarea`,
-      templateOptions: {
+      props: {
         label: `Description`,
         placeholder: `Description`,
         description: ``,

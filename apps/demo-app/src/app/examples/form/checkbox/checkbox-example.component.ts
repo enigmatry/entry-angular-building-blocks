@@ -13,7 +13,7 @@ export class CheckboxExampleComponent {
       type: 'checkbox',
       className: `entry-free-shipping-field entry-checkbox`,
       defaultValue: true,
-      templateOptions: {
+      props: {
         label: `Free shipping`,
         placeholder: `Free shipping`,
         description: ``,

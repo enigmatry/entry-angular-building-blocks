@@ -29,7 +29,7 @@ export class SelectExampleComponent {
       key: 'type',
       type: 'select',
       className: `entry-type-field entry-select`,
-      templateOptions: {
+      props: {
         label: `Single`,
         placeholder: `Single`,
         description: ``,
@@ -45,7 +45,7 @@ export class SelectExampleComponent {
       key: 'type',
       type: 'select',
       className: `entry-type-field entry-select`,
-      templateOptions: {
+      props: {
         label: `Multi`,
         placeholder: `Multi`,
         description: ``,
@@ -62,7 +62,7 @@ export class SelectExampleComponent {
       key: 'type',
       type: 'select',
       className: `entry-type-field entry-select`,
-      templateOptions: {
+      props: {
         label: `Grouped single`,
         placeholder: `Grouped single`,
         description: ``,
@@ -79,7 +79,7 @@ export class SelectExampleComponent {
       key: 'type',
       type: 'select',
       className: `entry-type-field entry-select`,
-      templateOptions: {
+      props: {
         label: `Grouped multi`,
         placeholder: `Grouped multi`,
         description: ``,
@@ -97,7 +97,7 @@ export class SelectExampleComponent {
       key: 'type',
       type: 'autocomplete',
       className: `entry-type-field entry-autocomplete`,
-      templateOptions: {
+      props: {
         label: `Autocomplete`,
         placeholder: `Autocomplete`,
         description: ``,
@@ -113,7 +113,7 @@ export class SelectExampleComponent {
       key: 'type',
       type: 'autocomplete',
       className: `entry-type-field entry-autocomplete`,
-      templateOptions: {
+      props: {
         label: `Grouped autocomplete`,
         placeholder: `Grouped autocomplete`,
         description: ``,
