@@ -13,7 +13,7 @@ export class RichTextExampleComponent {
       key: 'description',
       type: 'ckeditor',
       className: `entry-description-field entry-ckeditor`,
-      templateOptions: {
+      props: {
         label: `Description`,
         placeholder: `Description`,
         description: ``,
