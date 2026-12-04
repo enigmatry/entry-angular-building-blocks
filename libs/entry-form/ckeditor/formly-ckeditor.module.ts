@@ -21,7 +21,7 @@ import { FormlyCkeditorComponent } from './formly-ckeditor.component';
           component: FormlyCkeditorComponent,
           wrappers: ['form-field'],
           defaultOptions: {
-            templateOptions: {
+            props: {
               floatLabel: 'always'
             }
           }

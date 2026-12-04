@@ -20,7 +20,7 @@ export class RadioExampleComponent {
       key: 'type',
       type: 'radio',
       className: `entry-type-field entry-radio`,
-      templateOptions: {
+      props: {
         label: `Type`,
         placeholder: `Type`,
         description: ``,

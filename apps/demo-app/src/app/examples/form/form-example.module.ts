@@ -48,7 +48,7 @@ import { TextareaExampleComponent } from './textarea/textarea-example.component'
           name: 'checkbox',
           wrappers: [],
           defaultOptions: {
-            templateOptions: {
+            props: {
               indeterminate: false
             }
           }
