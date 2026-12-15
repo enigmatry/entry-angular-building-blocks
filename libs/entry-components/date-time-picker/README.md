@@ -58,7 +58,7 @@ export class SharedModule { }
 - max: Maximum selectable date
 - defaultTime: Default time for time picker component, if undefined sets default values to now.
 - dateClass: Function that returns CSS classes for a calendar cell, as `MatDatepicker.dateClass`
-- panelClass: CSS classes added to the calendar popup, as `MatDatepicker.panelClass`
+- panelClass: CSS classes added to the popup's `mat-calendar` element, as `MatDatepicker.panelClass`; they do not reach the time picker
 
 Configure seconds globally via `provideEntryDateTimePickerConfig` in feature or shared module:
 
