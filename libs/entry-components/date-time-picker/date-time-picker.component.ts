@@ -66,7 +66,7 @@ export class EntryDateTimePickerComponent<D> implements OnInit, OnDestroy {
 
   private $destroy = new Subject<void>();
 
-  // Typed as `object`, not D: with the generic, the template cannot match the inner picker to its toggle.
+  // Without this cast, the template types the inner picker with the generic D, which fails the toggle's [for] type check.
   protected get calendarDateClass(): MatCalendarCellClassFunction<object> {
     return this.dateClass as MatCalendarCellClassFunction<object>;
   }
