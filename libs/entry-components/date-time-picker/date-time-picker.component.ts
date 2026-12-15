@@ -30,9 +30,7 @@ export class EntryDateTimePickerComponent<D> implements OnInit, OnDestroy {
   @Input() placeholder: string | undefined;
   @Input() hint: string | undefined;
   @Input() defaultTime: D | undefined;
-  /** Adds CSS classes to the calendar's cells, as `MatDatepicker.dateClass` does. */
   @Input() dateClass: MatCalendarCellClassFunction<D> = () => [];
-  /** CSS classes for the popup's `mat-calendar` element, as `MatDatepicker.panelClass`; they do not reach the time picker. */
   @Input() panelClass: string | string[] = [];
   @Output() dateTimeChanged = new Subject<D>();
 
