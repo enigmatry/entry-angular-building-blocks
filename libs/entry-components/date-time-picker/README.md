@@ -60,6 +60,8 @@ export class SharedModule { }
 - min: Minimum selectable date
 - max: Maximum selectable date
 - defaultTime: Default time for time picker component, if undefined sets default values to now.
+- dateClass: Function that returns CSS classes for a calendar cell, as `MatDatepicker.dateClass`
+- panelClass: CSS classes added to the popup's `mat-calendar` element, as `MatDatepicker.panelClass`; they do not reach the time picker
 
 `touched`, `required` and `errors` are also inputs, bound by the forms API from the field's state.
 They exist so the picker can show the asterisk and the validation message, and are not meant to be
