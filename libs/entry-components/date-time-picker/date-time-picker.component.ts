@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, HostBinding, Inp
    Output, ViewChild, inject } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MAT_DATE_FORMATS, DateAdapter, MatDateFormats } from '@angular/material/core';
+import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { ENTRY_MAT_DATE_TIME_FORMATS, EntryDateTimeAdapter, NgControlAccessorDirective,
   NoopControlValueAccessorDirective } from '@enigmatry/entry-components/common';
 import { Subject, takeUntil } from 'rxjs';
@@ -29,6 +30,8 @@ export class EntryDateTimePickerComponent<D> implements OnInit, OnDestroy {
   @Input() placeholder: string | undefined;
   @Input() hint: string | undefined;
   @Input() defaultTime: D | undefined;
+  @Input() dateClass: MatCalendarCellClassFunction<D> = () => [];
+  @Input() panelClass: string | string[] = [];
   @Output() dateTimeChanged = new Subject<D>();
 
   _disabled: boolean;
@@ -62,6 +65,11 @@ export class EntryDateTimePickerComponent<D> implements OnInit, OnDestroy {
   @ViewChild(EntryTimePickerComponent, { static: true }) timePicker: EntryTimePickerComponent<D>;
 
   private $destroy = new Subject<void>();
+
+  // Without this cast, the template types the inner picker with the generic D, which fails the toggle's [for] type check.
+  protected get calendarDateClass(): MatCalendarCellClassFunction<object> {
+    return this.dateClass as MatCalendarCellClassFunction<object>;
+  }
 
   get minDate() {
     if (!this.min) {
