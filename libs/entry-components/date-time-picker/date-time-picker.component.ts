@@ -5,7 +5,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MAT_DATE_FORMATS, DateAdapter, MatDateFormats } from '@angular/material/core';
-import { MatDatepickerInput, MatDatepicker, MatDatepickerActions, MatDatepickerApply, MatDatepickerToggle } from '@angular/material/datepicker';
+import { MatCalendarCellClassFunction, MatDatepickerInput, MatDatepicker, MatDatepickerActions, MatDatepickerApply,
+  MatDatepickerToggle } from '@angular/material/datepicker';
 import { MatError, MatFormField, MatHint, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
@@ -50,6 +51,8 @@ export class EntryDateTimePickerComponent<D> implements FormValueControl<D | nul
   readonly placeholder = input<string | undefined>(undefined);
   readonly hint = input<string | undefined>(undefined);
   readonly defaultTime = input<D | undefined>(undefined);
+  readonly dateClass = input<MatCalendarCellClassFunction<D>>(() => []);
+  readonly panelClass = input<string | string[]>([]);
 
   // Bound by the forms API from the field's own state; set them directly only when no form is bound.
   readonly disabled = input(false);
@@ -72,6 +75,8 @@ export class EntryDateTimePickerComponent<D> implements FormValueControl<D | nul
   protected readonly timePicker = viewChild(EntryTimePickerComponent<D>);
   protected readonly minDate = computed(() => this.dateTimeAdapter.startOfDay(this.min()));
   protected readonly maxDate = computed(() => this.dateTimeAdapter.startOfDay(this.max()));
+  // Without this cast, the template types the inner picker with the generic D, which fails the toggle's [for] type check.
+  protected readonly calendarDateClass = computed(() => this.dateClass() as MatCalendarCellClassFunction<object>);
 
   /** Without this, `focusBoundControl()` falls back to focusing the host element, which is not focusable. */
   readonly focus = (options?: FocusOptions): void => this.dateTimeInput().nativeElement.focus(options);

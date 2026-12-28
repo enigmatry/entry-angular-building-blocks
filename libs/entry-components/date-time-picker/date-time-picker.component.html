@@ -9,7 +9,7 @@
     <input class="hidden" matInput aria-label="Calendar Control" [min]="minDate()" [max]="maxDate()"
         [matDatepicker]="picker" [formControl]="controls.calendar">
     <mat-datepicker-toggle matSuffix [for]="picker" />
-    <mat-datepicker #picker (opened)="timePicker()?.update()">
+    <mat-datepicker #picker [dateClass]="calendarDateClass()" [panelClass]="panelClass()" (opened)="timePicker()?.update()">
         <mat-datepicker-actions>
             <entry-time-picker [date]="value() ?? undefined" [showSeconds]="showSeconds() ?? config.showSeconds"
                 [is12HourClock]="is12HourClock" [defaultTime]="defaultTime()" />
