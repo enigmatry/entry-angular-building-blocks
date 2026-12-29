@@ -37,8 +37,8 @@ For example, to change the `at-rule-no-unknown` rule to use its `ignoreAtRules` 
         "ignoreAtRules": ["extends", "ignores"]
       }
     ],
-    "indentation": "tab",
-    "number-leading-zero": null,
+    "@stylistic/scss/indentation": "tab",
+    "@stylistic/scss/number-leading-zero": null,
     "unit-allowed-list": ["em", "rem", "s"]
   }
 }
@@ -46,9 +46,17 @@ For example, to change the `at-rule-no-unknown` rule to use its `ignoreAtRules` 
 
 ## Upgrading to 22.x
 
-**Requires stylelint 17.15 or later**, because `selector-no-unmatchable` was added in that release. The other three rules the config picks up here — `selector-no-invalid`, `unit-layout-mappings` and `value-keyword-layout-mappings` — have been available since 17.10. The config also moves to `@stylistic/stylelint-plugin` 5.3 and `stylelint-scss` 7.2.
+**Requires stylelint 18.3 or later, as a peer dependency** — install it in your project. The config also moves to `@stylistic/stylelint-plugin` 6.1, `stylelint-scss` 7.6 and `stylelint-config-property-sort-order-smacss` 12. Stylelint 18 needs Node `^22.22.2`, `^24.15.0` or `>=26`.
 
-**Low risk in practice.** All four core rules ship as `null`, and two projects (542 and 30 SCSS files) reported 0 problems both before and after the upgrade. A project that is clean on 21.x will almost certainly stay clean.
+**Every `@stylistic/<rule>` is now `@stylistic/scss/<rule>`.** From version 6 the plugin's unprefixed rules no longer read SCSS. Rename the rule in your own overrides and in every `stylelint-disable` comment.
+
+**A path in `extends` needs its filename.** Stylelint 18 no longer resolves a directory: `"./libs/stylelint-config"` becomes `"./libs/stylelint-config/index.js"`. Extending the package by name is unaffected.
+
+**CLI flags changed in Stylelint 18.** Short aliases of long flags and camelCase flags are gone, `--cache=false` is `--no-cache`, and colour in CI logs needs `--color`.
+
+**New rules.** `scss/selector-no-invalid`, `scss/function-no-missing-interpolation-in-custom-property`, `scss/at-rule-conditional-no-parentheses`, `scss/no-duplicate-load-rules`, `display-notation` (`short`), `@stylistic/scss/aspect-ratio-notation` (`ratio`) and the `@stylistic/scss/value-slash-space-*` pair (`always`). `declaration-block-single-line-max-declarations` moved from Stylelint to the plugin and now also checks single-line at-rule blocks.
+
+**Run `--fix` once and review the diff.** The plugin fixed many false negatives in version 6, so a project that was clean can report formatting it did not report before.
 
 **Keep `--fix` out of the script CI runs.** A fixable violation repaired in an ephemeral checkout turns the build green while the committed source stays non-compliant. Split the scripts instead:
 

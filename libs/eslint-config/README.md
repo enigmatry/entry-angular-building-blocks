@@ -31,7 +31,17 @@ export default defineConfig([
 
 The 22.x line tracks Angular 22 and enables the full `@angular-eslint` and `@angular-eslint/template` rule sets. Expect a large first run. These are the points that actually bite:
 
-**This is the Angular 22 line.** It requires angular-eslint 22, ESLint 10 and typescript-eslint 8.70. Angular 21 projects stay on 21.x until they upgrade.
+**This is the Angular 22 line.** It requires angular-eslint 22.9, ESLint 10.17 and typescript-eslint 8.79 or later. Angular 21 projects stay on 21.x until they upgrade.
+
+**ESLint is a peer dependency and the plugins are caret ranges.** The config no longer pins exact versions: `eslint` comes from your project (`^10.17.0`), and the plugins resolve to the newest release within their major. Your lockfile decides what is installed, so a plugin's new minor can reach you with a lockfile refresh rather than with a release of this package.
+
+**New rules in this release.** Errors: `@angular-eslint/no-global-document`, `@angular-eslint/template/no-multi-token-class-key`, `@angular-eslint/template/prefer-let-for-async-pipe`, `@typescript-eslint/no-unsafe-never`, `@typescript-eslint/no-unsafe-operand`, `@typescript-eslint/no-unused-destructure-type-properties`, `@typescript-eslint/prefer-at`, `@typescript-eslint/restrict-comparison-operands`, `logical-assignment-operators`, `no-constant-binary-expression`, `no-unassigned-vars` and `promise/spec-only`. Warnings: `@typescript-eslint/no-misleading-return-type` and `promise/prefer-await-to-then`.
+
+**Existing rules report more.** `@angular-eslint/template/conditional-complexity` now counts `@if` and `@else if` conditions, `@angular-eslint/template/valid-aria` reports camelCase ARIA names in `attr.` bindings, and `@typescript-eslint/prefer-optional-chain` reports nullish-check ternaries.
+
+**The `import/*` rules are back**, now from `eslint-plugin-import-x`, which supports ESLint 10. It is registered under the `import` name, so existing overrides and disable comments keep working. Imports resolve through your root `tsconfig.json`, path aliases included; a project that runs ESLint from a folder without one sets `import-x/resolver-next` itself. Against the 21.x list, `import/default`, `import/namespace`, `import/no-deprecated`, `import/no-named-as-default`, `import/no-named-as-default-member` and `import/unambiguous` are off, because TypeScript or `@typescript-eslint/no-deprecated` already covers them, and `import/enforce-node-protocol-usage` is gone, because the plugin has no such rule.
+
+**`@stylistic/list-style` replaces eight rules** that `@stylistic/eslint-plugin` 6 deprecates: `array-bracket-spacing`, `object-curly-spacing`, `object-property-newline` and the five bracket-newline rules the config had off. Spacing is unchanged — none inside `()`, `[]` and `<>`, one space inside `{}` — but the rule also requires a list to be wrapped consistently, either on one line or one item per line. It is autofixable.
 
 **Do not run `eslint --fix` unreviewed.** `@angular-eslint/prefer-service-decorator` rewrites `@Injectable({ providedIn: 'root' })` into `@Service()`, which exists only in Angular 22. On an Angular 21 codebase that autofix produces code that does not compile — a trial run on a ~900-component app turned 66 services into `'@angular/core' has no exported member 'Service'` build errors. Fix in batches and build after each one.
 
