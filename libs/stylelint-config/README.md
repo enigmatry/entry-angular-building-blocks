@@ -29,7 +29,7 @@ For example, to change the `at-rule-no-unknown` rule to use its `ignoreAtRules` 
 
 ```json
 {
-  "extends": "stylelint-config-standard",
+  "extends": "@enigmatry/stylelint-config",
   "rules": {
     "at-rule-no-unknown": [
       true,

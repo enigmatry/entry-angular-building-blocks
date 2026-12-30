@@ -773,7 +773,14 @@ export default defineConfig(
       "promise/prefer-await-to-callbacks": "off",
       "promise/prefer-await-to-then": "off",
       "promise/prefer-catch": "warn",
-      "promise/spec-only": "error",
+      "promise/spec-only": [
+        "error",
+        {
+          "allowedMethods": [
+            "try"
+          ]
+        }
+      ],
       "promise/valid-params": "warn",
       "radix": "error",
       "require-atomic-updates": "error",

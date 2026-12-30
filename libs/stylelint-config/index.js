@@ -1,6 +1,6 @@
 'use strict';
 module.exports = {
-  customSyntax: "postcss-scss",
+  customSyntax: require("postcss-scss"),
   extends: "stylelint-config-property-sort-order-smacss",
   plugins: [
     "@stylistic/stylelint-plugin",
