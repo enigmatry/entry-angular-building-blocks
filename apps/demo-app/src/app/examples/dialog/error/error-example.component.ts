@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
+import { firstValueFrom } from 'rxjs';
 import { EntryButtonDirective } from '@enigmatry/entry-components/button';
 import { EntryDialogService } from '@enigmatry/entry-components/dialog';
 import { IValidationProblemDetails } from '@enigmatry/entry-components/validation';
-import { firstValueFrom } from 'rxjs';
 import { ValidationService } from '../../validation/validation.service';
 
 @Component({

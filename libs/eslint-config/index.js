@@ -101,6 +101,10 @@ export default defineConfig(
       "@angular-eslint/use-injectable-provided-in": "error",
       "@angular-eslint/use-lifecycle-interface": "error",
       "@angular-eslint/use-pipe-transform-interface": "error",
+      "@stylistic/array-bracket-spacing": [
+        "error",
+        "never"
+      ],
       "@stylistic/arrow-parens": [
         "error",
         "as-needed",
@@ -146,21 +150,7 @@ export default defineConfig(
           "exceptAfterSingleLine": true
         }
       ],
-      "@stylistic/list-style": [
-        "error",
-        {
-          "singleLine": {
-            "spacing": "never"
-          },
-          "overrides": {
-            "{}": {
-              "singleLine": {
-                "spacing": "always"
-              }
-            }
-          }
-        }
-      ],
+      "@stylistic/list-style": "off",
       "@stylistic/max-len": [
         "error",
         {
@@ -199,6 +189,16 @@ export default defineConfig(
       "@stylistic/nonblock-statement-body-position": [
         "error",
         "below"
+      ],
+      "@stylistic/object-curly-spacing": [
+        "error",
+        "always"
+      ],
+      "@stylistic/object-property-newline": [
+        "error",
+        {
+          "allowAllPropertiesOnSameLine": true
+        }
       ],
       "@stylistic/one-var-declaration-per-line": "off",
       "@stylistic/operator-linebreak": "off",
@@ -482,7 +482,15 @@ export default defineConfig(
           "alphabetize": {
             "caseInsensitive": true,
             "order": "asc"
-          }
+          },
+          "groups": [
+            "builtin",
+            "external",
+            "internal",
+            "parent",
+            "sibling",
+            "index"
+          ]
         }
       ],
       "import/prefer-default-export": "off",
@@ -763,12 +771,7 @@ export default defineConfig(
       ],
       "promise/param-names": "error",
       "promise/prefer-await-to-callbacks": "off",
-      "promise/prefer-await-to-then": [
-        "warn",
-        {
-          "strict": false
-        }
-      ],
+      "promise/prefer-await-to-then": "off",
       "promise/prefer-catch": "warn",
       "promise/spec-only": "error",
       "promise/valid-params": "warn",

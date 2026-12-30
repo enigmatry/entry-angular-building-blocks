@@ -3,9 +3,9 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCheckbox } from '@angular/material/checkbox';
+import { firstValueFrom } from 'rxjs';
 import { EntryButtonDirective } from '@enigmatry/entry-components/button';
 import { EntryDialogService } from '@enigmatry/entry-components/dialog';
-import { firstValueFrom } from 'rxjs';
 import { FormDialogResult } from './form-dialog-result.interface';
 import { FormDialogComponent } from './form-dialog.component';
 

@@ -3,6 +3,7 @@ import { Component, ErrorHandler, LOCALE_ID, inject, linkedSignal } from '@angul
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
+import { catchError, firstValueFrom, map, of } from 'rxjs';
 import { IValidationProblemDetails } from '@enigmatry/entry-components';
 import {
   AutocompleteSearchFilter,
@@ -15,11 +16,10 @@ import {
   EntrySearchFilterComponent,
   provideEntrySearchFilterConfig
 } from '@enigmatry/entry-components/search-filter';
-import { catchError, firstValueFrom, map, of } from 'rxjs';
 import { EnumToStringPipe } from './enum-to-string.pipe';
 import { countryContinent, maskDecimalScore } from './search-filter-example.functions';
-import { Country, Occupation, User } from './users';
 import { UserSearchParams } from './user-search-params';
+import { Country, Occupation, User } from './users';
 import { UsersService } from './users.service';
 
 const isValidationProblem = (error: unknown): error is IValidationProblemDetails =>

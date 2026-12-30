@@ -22,6 +22,12 @@ export default defineConfig([
         }
     },
     {
+        files: ['libs/entry-components/search-filter/entry-search-filter.component.ts'],
+        rules: {
+            'import/max-dependencies': 'off' // TODO BP-1753: 21 imports, one over the limit; the component needs splitting up
+        }
+    },
+    {
         files: ['libs/entry-form/**/*.ts'],
         rules: {
             '@angular-eslint/prefer-standalone': 'off' // TODO BP-1647: 8 declarations in entry-form are still NgModule-declared; two of its modules still pull in Formly
@@ -31,6 +37,7 @@ export default defineConfig([
         files: ['libs/**/*.spec.ts'],
         plugins: { vitest },
         rules: {
+            'import/no-extraneous-dependencies': ['error', { packageDir: import.meta.dirname }],
             'vitest/consistent-each-for': ['error', { describe: 'each', it: 'each', suite: 'each', test: 'each' }],
             'vitest/consistent-test-it': ['error', { fn: 'it', withinDescribe: 'it' }],
             'vitest/consistent-vitest-vi': ['error', { fn: 'vi' }],

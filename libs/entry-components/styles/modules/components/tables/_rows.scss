@@ -20,7 +20,7 @@
 					@include list.row-coloring($odd-background, 'odd');
 					@include list.row-coloring($even-background, 'even');
 				}
-				@else if $selected-row-background == null {
+				@else if not $selected-row-background {
 					background-color: map.get($theme, 'general', 'colors', 'primary');
 				}
 				@else {

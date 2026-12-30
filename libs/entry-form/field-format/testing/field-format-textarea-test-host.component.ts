@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { EntryFieldFormatDirective } from '../entry-field-format.directive';
 import { EntryFieldFormatDefinition } from '../entry-field-format-definition';
+import { EntryFieldFormatDirective } from '../entry-field-format.directive';
 
 // A textarea reads a Windows line break in its value back as a line feed.
 @Component({

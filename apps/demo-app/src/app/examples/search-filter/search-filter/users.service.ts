@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
-import { IValidationProblemDetails } from '@enigmatry/entry-components/validation';
 import { Observable, of, throwError } from 'rxjs';
+import { IValidationProblemDetails } from '@enigmatry/entry-components/validation';
 import { UserSearchParams } from './user-search-params';
 import { User, LIST_OF_USERS } from './users';
 

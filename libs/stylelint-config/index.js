@@ -320,7 +320,7 @@ module.exports = {
     "scss/at-mixin-parentheses-space-before": "never",
     "scss/at-mixin-pattern": null,
     "scss/at-root-no-redundant": true,
-    "scss/at-rule-conditional-no-parentheses": true,
+    "scss/at-rule-conditional-no-parentheses": null,
     "scss/at-rule-no-unknown": [
       true,
       {

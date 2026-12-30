@@ -1,7 +1,7 @@
 import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import { Component, computed, inject, resource } from '@angular/core';
-import { ColumnDefinition, ContextMenuItem, EntryTableComponent } from '@enigmatry/entry-components/table';
 import { lastValueFrom } from 'rxjs';
+import { ColumnDefinition, ContextMenuItem, EntryTableComponent } from '@enigmatry/entry-components/table';
 import { User } from '../../search-filter/search-filter/users';
 import { UsersService } from '../../search-filter/search-filter/users.service';
 

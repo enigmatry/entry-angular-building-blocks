@@ -73,7 +73,7 @@ describe('provideEntryAsyncValidators', () => {
   });
 
   it('skips a name that neither the map of a child injector nor the one above it contains, with a development-mode warning', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, 'warn').mockReturnValue(undefined);
 
     const control = new FormControl('admin', { asyncValidators: [resolverOf({ uniqueCode })('isEnsured')] });
 
@@ -82,7 +82,7 @@ describe('provideEntryAsyncValidators', () => {
   });
 
   it.each<[string]>([['isEnsured'], ['toString']])('skips the unregistered name %s with a development-mode warning', name => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, 'warn').mockReturnValue(undefined);
 
     const control = new FormControl('admin', { asyncValidators: [resolve(name)] });
 

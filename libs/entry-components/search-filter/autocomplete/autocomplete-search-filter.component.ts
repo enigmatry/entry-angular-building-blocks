@@ -8,8 +8,8 @@ import { MatInput } from '@angular/material/input';
 import { FieldErrorStateDirective } from '../field-error-state.directive';
 import { GroupSelectOptionsPipe } from '../group-select-options.pipe';
 import { SelectOption } from '../select-option.model';
-import { AutocompleteSearchFilter } from './autocomplete-search-filter.model';
 import { PickedOption, delay, lookupLabel, pickedUnder, searchOptions, showText } from './autocomplete-search-filter.functions';
+import { AutocompleteSearchFilter } from './autocomplete-search-filter.model';
 
 @Component({
   selector: 'entry-autocomplete-search-filter',

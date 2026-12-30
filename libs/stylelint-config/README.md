@@ -54,7 +54,7 @@ For example, to change the `at-rule-no-unknown` rule to use its `ignoreAtRules` 
 
 **CLI flags changed in Stylelint 18.** Short aliases of long flags and camelCase flags are gone, `--cache=false` is `--no-cache`, and colour in CI logs needs `--color`.
 
-**New rules.** `scss/selector-no-invalid`, `scss/function-no-missing-interpolation-in-custom-property`, `scss/at-rule-conditional-no-parentheses`, `scss/no-duplicate-load-rules`, `display-notation` (`short`), `@stylistic/scss/aspect-ratio-notation` (`ratio`) and the `@stylistic/scss/value-slash-space-*` pair (`always`). `declaration-block-single-line-max-declarations` moved from Stylelint to the plugin and now also checks single-line at-rule blocks.
+**New rules.** `scss/selector-no-invalid`, `scss/function-no-missing-interpolation-in-custom-property`, `scss/no-duplicate-load-rules`, `display-notation` (`short`), `@stylistic/scss/aspect-ratio-notation` (`ratio`) and the `@stylistic/scss/value-slash-space-*` pair (`always`). `declaration-block-single-line-max-declarations` moved from Stylelint to the plugin and now also checks single-line at-rule blocks.
 
 **Run `--fix` once and review the diff.** The plugin fixed many false negatives in version 6, so a project that was clean can report formatting it did not report before.
 
