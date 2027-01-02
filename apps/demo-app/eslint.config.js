@@ -1,8 +1,5 @@
 import defaultEnigmatryConfiguration from '../../libs/eslint-config/index.js';
-import { join } from "node:path";
 import { defineConfig } from "eslint/config";
-import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
-import { createNodeResolver } from "eslint-plugin-import-x";
 
 export default defineConfig([
     ...defaultEnigmatryConfiguration,
@@ -12,7 +9,7 @@ export default defineConfig([
     {
         files: ['src/**/*.ts'],
         settings: {
-            'import-x/resolver-next': [createTypeScriptImportResolver({ project: join(import.meta.dirname, '../../tsconfig.json') }), createNodeResolver()]
+            'import-x/internal-regex': '^@enigmatry/'
         },
         rules: {
             '@typescript-eslint/no-explicit-any': 'error',
