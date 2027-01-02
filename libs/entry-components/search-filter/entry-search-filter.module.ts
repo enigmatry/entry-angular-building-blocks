@@ -7,7 +7,6 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { EntryButtonModule } from '@enigmatry/entry-components/button';
 import { AutocompleteSearchFilterComponent } from './autocomplete/autocomplete-search-filter.component';
 import { DateSearchFilterComponent } from './date/date-search-filter.component';
 import { DateTimeSearchFilterComponent } from './date-time/date-time-search-filter.component';
@@ -16,6 +15,7 @@ import { FieldErrorStateDirective } from './field-error-state.directive';
 import { GroupSelectOptionsPipe } from './group-select-options.pipe';
 import { SelectSearchFilterComponent } from './select/select-search-filter.component';
 import { TextSearchFilterComponent } from './text/text-search-filter.component';
+import { EntryButtonModule } from '@enigmatry/entry-components/button';
 
 @NgModule({
   imports: [

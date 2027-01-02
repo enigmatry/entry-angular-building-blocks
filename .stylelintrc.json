@@ -1,5 +1,5 @@
 {
-  "extends": "./libs/stylelint-config",
+  "extends": "./libs/stylelint-config/index.js",
   "rules": {
     "value-keyword-case": [
       "lower",

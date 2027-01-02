@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { sortOptions } from '@enigmatry/entry-form';
 import { FormlyFieldConfig } from '@ngx-formly/core';
 import { of, map } from 'rxjs';
+import { sortOptions } from '@enigmatry/entry-form';
 
 @Component({
     selector: 'app-select-example',

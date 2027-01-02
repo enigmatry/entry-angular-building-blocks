@@ -4,11 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { EntryButtonDirective } from '@enigmatry/entry-components/button';
-import { EntryDialogService } from '@enigmatry/entry-components/dialog';
 import { firstValueFrom } from 'rxjs';
 import { CustomDialogResult } from './custom-dialog-result.interface';
 import { CustomDialogComponent } from './custom-dialog.component';
+import { EntryButtonDirective } from '@enigmatry/entry-components/button';
+import { EntryDialogService } from '@enigmatry/entry-components/dialog';
 
 @Component({
     selector: 'app-custom-dialog-example',

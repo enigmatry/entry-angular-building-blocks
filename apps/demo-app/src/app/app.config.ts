@@ -1,9 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig, importProvidersFrom } from '@angular/core';
 import { provideRouter, withRouterConfig } from '@angular/router';
-import { NG_EVENT_PLUGINS } from '@enigmatry/entry-components/common';
 import { routes } from './app.routes';
 import { SharedModule } from './shared/shared.module';
+import { NG_EVENT_PLUGINS } from '@enigmatry/entry-components/common';
 
 /**
  * Change detection is zoneless: `bootstrapApplication` provides it by default, and zone.js is not loaded.

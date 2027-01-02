@@ -8,6 +8,9 @@ export default defineConfig([
     },
     {
         files: ['src/**/*.ts'],
+        settings: {
+            'import-x/internal-regex': '^@enigmatry/'
+        },
         rules: {
             '@typescript-eslint/no-explicit-any': 'error',
             '@typescript-eslint/no-unnecessary-condition': 'error'
@@ -25,6 +28,12 @@ export default defineConfig([
         files: ['src/app/examples/form/**/*.ts', 'src/app/examples/validation/formly/**/*.ts'],
         rules: {
             '@angular-eslint/prefer-standalone': 'off'
+        }
+    },
+    {
+        files: ['src/app/examples/form/form-example.module.ts'],
+        rules: {
+            'import/max-dependencies': 'off' // TODO BP-1646: the module goes away with the Formly examples
         }
     },
     {

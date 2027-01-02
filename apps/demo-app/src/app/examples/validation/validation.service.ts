@@ -1,7 +1,7 @@
 
 import { Service } from '@angular/core';
-import { IValidationProblemDetails } from '@enigmatry/entry-components/validation';
 import { Observable, throwError } from 'rxjs';
+import { IValidationProblemDetails } from '@enigmatry/entry-components/validation';
 
 /**
  * A service used to mock API validation error responses.

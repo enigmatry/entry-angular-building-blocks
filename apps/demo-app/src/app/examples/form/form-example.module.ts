@@ -3,9 +3,6 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
-import { FormlyAutocompleteModule } from '@enigmatry/entry-form/autocomplete';
-import { ENTRY_CKEDITOR_OPTIONS, FormlyCkeditorModule } from '@enigmatry/entry-form/ckeditor';
-import { FormlyDateTimePickerModule } from '@enigmatry/entry-form/date-time-picker';
 import { FormlyModule } from '@ngx-formly/core';
 import { FormlyMaterialModule } from '@ngx-formly/material';
 import { FormlyMatDatepickerModule } from '@ngx-formly/material/datepicker';
@@ -19,6 +16,9 @@ import { RadioExampleComponent } from './radio/radio-example.component';
 import { RichTextExampleComponent } from './rich-text/rich-text-example.component';
 import { SelectExampleComponent } from './select/select-example.component';
 import { TextareaExampleComponent } from './textarea/textarea-example.component';
+import { FormlyAutocompleteModule } from '@enigmatry/entry-form/autocomplete';
+import { ENTRY_CKEDITOR_OPTIONS, FormlyCkeditorModule } from '@enigmatry/entry-form/ckeditor';
+import { FormlyDateTimePickerModule } from '@enigmatry/entry-form/date-time-picker';
 
 @NgModule({
   declarations: [

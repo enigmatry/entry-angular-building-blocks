@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { EntryValidationModule, FORM_FIELD_ERROR_KEY } from '@enigmatry/entry-components/validation';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { FormlyMaterialModule } from '@ngx-formly/material';
 import { SharedModule } from '../../../shared/shared.module';
@@ -10,6 +9,7 @@ import { ComplexFormlyFormValidationExampleComponent }
 import { FieldSetComponent } from './complex-formly-form-validation/field-set.component';
 import { RepeatNameComponent } from './complex-formly-form-validation/repeat-name.component';
 import { FormlyFormValidationExampleComponent } from './formly-form-validation/formly-form-validation-example.component';
+import { EntryValidationModule, FORM_FIELD_ERROR_KEY } from '@enigmatry/entry-components/validation';
 
 @NgModule({
   declarations: [

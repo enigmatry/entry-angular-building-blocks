@@ -1,6 +1,6 @@
 import { Provider } from '@angular/core';
-import { createInjectionToken, provideConfig } from '@enigmatry/entry-components/common';
 import { EntryDialogButtonsAlignment } from './entry-dialog-buttons-alignment.type';
+import { createInjectionToken, provideConfig } from '@enigmatry/entry-components/common';
 
 /**
  * Used to provide default configurations on module level.

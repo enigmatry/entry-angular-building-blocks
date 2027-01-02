@@ -4,7 +4,7 @@ import { observeAttribute } from './observe-attribute';
 
 const observed = (): { element: HTMLInputElement; onChange: () => void } => {
   const element = document.createElement('input');
-  const onChange = vi.fn();
+  const onChange = vi.fn<() => void>();
   TestBed.runInInjectionContext(() => observeAttribute(element, 'readonly', onChange));
   return { element, onChange };
 };

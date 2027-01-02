@@ -3,9 +3,9 @@ import { Component, inject, input, output, TemplateRef } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatDialogRef, MatDialogState, MatDialogActions, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { EntryButtonDirective } from '@enigmatry/entry-components/button';
 import { EntryDialogButtonsAlignment } from '../entry-dialog-buttons-alignment.type';
 import { ENTRY_DIALOG_CONFIG, EntryDialogConfig } from '../entry-dialog-config.model';
+import { EntryButtonDirective } from '@enigmatry/entry-components/button';
 
 /**
  * Dialog layout: title, close button, content and confirm/cancel buttons. The dialog component that renders it

@@ -2,8 +2,8 @@ import { registerLocaleData } from '@angular/common';
 import localeNl from '@angular/common/locales/nl';
 import { FormControl } from '@angular/forms';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { dutchEuroDefinition, initialAmount, numberDefinition, writtenAmount } from './testing/field-format-test-data';
 import { FieldFormatFormTestHostComponent } from './testing/field-format-form-test-host.component';
+import { dutchEuroDefinition, initialAmount, numberDefinition, writtenAmount } from './testing/field-format-test-data';
 import { RenderedHost, dispatch, renderHost, settle, submitForm, typeText } from './testing/field-format-test-helpers';
 import { FieldFormatTestHostComponent } from './testing/field-format-test-host.component';
 

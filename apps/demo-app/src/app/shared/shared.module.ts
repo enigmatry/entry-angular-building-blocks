@@ -2,14 +2,14 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DateAdapter, MAT_DATE_LOCALE } from '@angular/material/core';
 import { DateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { EntryButtonModule, provideEntryButtonConfig } from '@enigmatry/entry-components/button';
-import { EntryCommonModule, provideEntryNativeTimeAdapter } from '@enigmatry/entry-components/common';
 import { getMatDateLocale } from '../../localization';
 import { DocumentationContentComponent } from './documentation-content/documentation-content.component';
 import { ExampleViewerComponent } from './example-viewer/example-viewer.component';
 import { MarkdownViewerComponent } from './markdown-viewer/markdown-viewer.component';
 import { MaterialModule } from './material/material.module';
 import { SortPipe } from './pipes/sort.pipe';
+import { EntryButtonModule, provideEntryButtonConfig } from '@enigmatry/entry-components/button';
+import { EntryCommonModule, provideEntryNativeTimeAdapter } from '@enigmatry/entry-components/common';
 
 @NgModule({
   imports: [

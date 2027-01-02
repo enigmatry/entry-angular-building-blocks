@@ -4,9 +4,9 @@ import { MatButton } from '@angular/material/button';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatSelect, MatOption } from '@angular/material/select';
+import { firstValueFrom } from 'rxjs';
 import { EntryButtonDirective } from '@enigmatry/entry-components/button';
 import { EntryConfirmDialogData, EntryDialogButtonsAlignment, EntryDialogService } from '@enigmatry/entry-components/dialog';
-import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-confirm-example',

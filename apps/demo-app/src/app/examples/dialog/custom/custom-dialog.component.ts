@@ -4,9 +4,9 @@ import { MatButton } from '@angular/material/button';
 import { MatDialogActions } from '@angular/material/dialog';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { injectEntryDialog, EntryDialogComponent } from '@enigmatry/entry-components/dialog';
 import { CustomDialogData } from './custom-dialog-data.interface';
 import { CustomDialogResult } from './custom-dialog-result.interface';
+import { injectEntryDialog, EntryDialogComponent } from '@enigmatry/entry-components/dialog';
 
 @Component({
     selector: 'app-custom-dialog',

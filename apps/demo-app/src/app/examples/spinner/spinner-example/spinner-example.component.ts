@@ -2,9 +2,9 @@ import { Component, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { ThemePalette } from '@angular/material/core';
 import { MatRadioGroup, MatRadioButton } from '@angular/material/radio';
+import { timer } from 'rxjs';
 import { EntryButtonDirective } from '@enigmatry/entry-components/button';
 import { EntrySpinnerComponent } from '@enigmatry/entry-components/spinner';
-import { timer } from 'rxjs';
 
 @Component({
     selector: 'app-spinner-example',

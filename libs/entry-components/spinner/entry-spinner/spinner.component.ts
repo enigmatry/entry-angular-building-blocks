@@ -2,7 +2,7 @@ import { Overlay, OverlayConfig, OverlayContainer, OverlayRef } from '@angular/c
 import { TemplatePortal } from '@angular/cdk/portal';
 import {
   afterNextRender, ChangeDetectionStrategy, Component,
-  DestroyRef, ElementRef, inject, input,
+  DestroyRef, DOCUMENT, ElementRef, inject, input,
   TemplateRef, viewChild, ViewContainerRef
 } from '@angular/core';
 import { ThemePalette } from '@angular/material/core';
@@ -30,6 +30,7 @@ export class EntrySpinnerComponent {
   private readonly overlayContainer = inject(OverlayContainer);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
 
   readonly color = input<ThemePalette>('primary');
   readonly diameter = input(DEFAULT_DIAMETER);
@@ -64,7 +65,7 @@ export class EntrySpinnerComponent {
   private readonly configureOverlayContainer = (): void => {
     let appendTo = this.elementRef.nativeElement;
     if (this.fullscreen()) {
-      appendTo = document.body;
+      appendTo = this.document.body;
     }
     (this.overlayContainer as SpinnerOverlayContainer)
       .configure(appendTo, { fullscreen: this.fullscreen() });

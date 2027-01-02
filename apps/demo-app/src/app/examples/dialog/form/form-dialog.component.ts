@@ -3,6 +3,9 @@ import { Component, viewChildren } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
+import { firstValueFrom, timer } from 'rxjs';
+import { FormDialogData } from './form-dialog-data.interface';
+import { FormDialogResult } from './form-dialog-result.interface';
 import { ScrollToInvalidControlDirective } from '@enigmatry/entry-components/common';
 import { EntryDialogComponent, injectEntryDialog } from '@enigmatry/entry-components/dialog';
 import {
@@ -12,9 +15,6 @@ import {
     provideEntryValidationConfig,
     setServerSideValidationErrors
 } from '@enigmatry/entry-components/validation';
-import { firstValueFrom, timer } from 'rxjs';
-import { FormDialogData } from './form-dialog-data.interface';
-import { FormDialogResult } from './form-dialog-result.interface';
 
 @Component({
     selector: 'app-form-dialog',

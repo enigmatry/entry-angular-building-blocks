@@ -4,7 +4,8 @@ import angular from "angular-eslint";
 import pluginPromise from "eslint-plugin-promise";
 import stylistic from "@stylistic/eslint-plugin";
 import noSecrets from "eslint-plugin-no-secrets";
-//import importPlugin from "eslint-plugin-import";
+import { createNodeResolver, importX } from "eslint-plugin-import-x";
+import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
 import nounsanitized from "eslint-plugin-no-unsanitized";
 import unusedImports from "eslint-plugin-unused-imports";
 import arrowFunctions from "eslint-plugin-prefer-arrow-functions";
@@ -16,7 +17,7 @@ export default defineConfig(
       '.angular/**', '.vscode/**', 'bin/**', 'coverage/**', 'dist/**', 'node_modules/**', 'obj/**']
   },
   {
-    "processor": angular.processInlineTemplates,
+    "processor": angular.createProcessor(),
     "files": ["src/**/*.ts", "libs/**/*.ts"],
     "languageOptions": {
       "ecmaVersion": "latest",
@@ -27,11 +28,16 @@ export default defineConfig(
         "tsconfigRootDir": import.meta.dirname
       },
     },
+    "settings": {
+      "import-x/extensions": [".ts", ".mts", ".cts", ".js", ".mjs", ".cjs"],
+      "import-x/external-module-folders": ["node_modules", "node_modules/@types"],
+      "import-x/resolver-next": [createTypeScriptImportResolver(), createNodeResolver()]
+    },
     "plugins": {
       "no-unsanitized": nounsanitized,
       "@stylistic": stylistic,
       "@typescript-eslint": tseslint.plugin,
-      //"import": importPlugin,
+      "import": importX,
       "no-secrets": noSecrets,
       "prefer-arrow-functions": arrowFunctions,
       "promise": pluginPromise,
@@ -55,6 +61,7 @@ export default defineConfig(
       "@angular-eslint/no-empty-lifecycle-method": "error",
       "@angular-eslint/no-experimental": "error",
       "@angular-eslint/no-forward-ref": "error",
+      "@angular-eslint/no-global-document": "error",
       "@angular-eslint/no-implicit-take-until-destroyed": "error",
       "@angular-eslint/no-input-prefix": "off",
       "@angular-eslint/no-input-rename": "error",
@@ -94,12 +101,10 @@ export default defineConfig(
       "@angular-eslint/use-injectable-provided-in": "error",
       "@angular-eslint/use-lifecycle-interface": "error",
       "@angular-eslint/use-pipe-transform-interface": "error",
-      "@stylistic/array-bracket-newline": "off",
       "@stylistic/array-bracket-spacing": [
         "error",
         "never"
       ],
-      "@stylistic/array-element-newline": "off",
       "@stylistic/arrow-parens": [
         "error",
         "as-needed",
@@ -124,10 +129,7 @@ export default defineConfig(
       ],
       "@stylistic/eol-last": "off",
       "@stylistic/exp-jsx-props-style": "off",
-      "@stylistic/exp-list-style": "off",
-      "@stylistic/function-call-argument-newline": "off",
       "@stylistic/function-call-spacing": "error",
-      "@stylistic/function-paren-newline": "off",
       "@stylistic/generator-star-spacing": "error",
       "@stylistic/implicit-arrow-linebreak": "off",
       "@stylistic/indent": [
@@ -148,6 +150,7 @@ export default defineConfig(
           "exceptAfterSingleLine": true
         }
       ],
+      "@stylistic/list-style": "off",
       "@stylistic/max-len": [
         "error",
         {
@@ -187,7 +190,6 @@ export default defineConfig(
         "error",
         "below"
       ],
-      "@stylistic/object-curly-newline": "off",
       "@stylistic/object-curly-spacing": [
         "error",
         "always"
@@ -318,6 +320,7 @@ export default defineConfig(
           "checkNever": false
         }
       ],
+      "@typescript-eslint/no-misleading-return-type": "warn",
       "@typescript-eslint/no-mixed-enums": "error",
       "@typescript-eslint/no-non-null-asserted-nullish-coalescing": "error",
       "@typescript-eslint/no-non-null-assertion": "error",
@@ -332,6 +335,7 @@ export default defineConfig(
         "error"
       ],
       "@typescript-eslint/no-unnecessary-parameter-property-assignment": "error",
+      "@typescript-eslint/no-unnecessary-type-annotations": "off",
       "@typescript-eslint/no-unnecessary-template-expression": "error",
       "@typescript-eslint/no-unnecessary-type-conversion": "error",
       "@typescript-eslint/no-unsafe-declaration-merging": [
@@ -339,9 +343,12 @@ export default defineConfig(
       ],
       "@typescript-eslint/no-unsafe-enum-comparison": "off",
       "@typescript-eslint/no-unsafe-function-type": "error",
+      "@typescript-eslint/no-unsafe-never": "error",
+      "@typescript-eslint/no-unsafe-operand": "error",
       "@typescript-eslint/no-unsafe-return": "off",
       "@typescript-eslint/no-unsafe-type-assertion": "off",
       "@typescript-eslint/no-unsafe-unary-minus": "error",
+      "@typescript-eslint/no-unused-destructure-type-properties": "error",
       "@typescript-eslint/no-unused-expressions": [
         "error"
       ],
@@ -361,6 +368,7 @@ export default defineConfig(
       ],
       "@typescript-eslint/no-wrapper-object-types": "error",
       "@typescript-eslint/parameter-properties": "off",
+      "@typescript-eslint/prefer-at": "error",
       "@typescript-eslint/prefer-optional-chain": "error",
       "@typescript-eslint/prefer-promise-reject-errors": "off",
       "@typescript-eslint/prefer-readonly": "off",
@@ -369,12 +377,15 @@ export default defineConfig(
       "@typescript-eslint/require-await": [
         "error"
       ],
+      "@typescript-eslint/require-types-exports": "off",
+      "@typescript-eslint/restrict-comparison-operands": "error",
       "@typescript-eslint/restrict-plus-operands": "error",
       "@typescript-eslint/restrict-template-expressions": "error",
       "@typescript-eslint/return-await": [
         "error"
       ],
       "@typescript-eslint/use-unknown-in-catch-callback-variable": "off",
+      "accessor-pairs": "off",
       "array-callback-return": "error",
       "arrow-body-style": "off",
       "block-scoped-var": "error",
@@ -407,151 +418,79 @@ export default defineConfig(
         }
       ],
       "id-match": "off",
-      // "import/consistent-type-specifier-style": [
-      //   "off"
-      // ],
-      // "import/default": [
-      //   "error"
-      // ],
-      // "import/dynamic-import-chunkname": [
-      //   "off"
-      // ],
-      // "import/enforce-node-protocol-usage": [
-      //   "warn",
-      //   "never"
-      // ],
-      // "import/export": [
-      //   "error"
-      // ],
-      // "import/exports-last": [
-      //   "off"
-      // ],
-      // "import/extensions": [
-      //   "off",
-      //   "never"
-      // ],
-      // "import/first": [
-      //   "error"
-      // ],
-      // "import/max-dependencies": [
-      //   "error",
-      //   {
-      //     "ignoreTypeImports": false,
-      //     "max": 20
-      //   }
-      // ],
-      // "import/named": [
-      //   "off"
-      // ],
-      // "import/namespace": [
-      //   "error"
-      // ],
-      // "import/newline-after-import": [
-      //   "error"
-      // ],
-      // "import/no-absolute-path": [
-      //   "off"
-      // ],
-      // "import/no-amd": [
-      //   "error"
-      // ],
-      // "import/no-anonymous-default-export": [
-      //   "error"
-      // ],
-      // "import/no-commonjs": [
-      //   "error"
-      // ],
-      // "import/no-cycle": [
-      //   "error"
-      // ],
-      // "import/no-default-export": [
-      //   "off"
-      // ],
-      // "import/no-deprecated": [
-      //   "error"
-      // ],
-      // "import/no-duplicates": [
-      //   "error"
-      // ],
-      // "import/no-dynamic-require": [
-      //   "off"
-      // ],
-      // "import/no-empty-named-blocks": [
-      //   "error"
-      // ],
-      // "import/no-extraneous-dependencies": [
-      //   "error"
-      // ],
-      // "import/no-import-module-exports": [
-      //   "error"
-      // ],
-      // "import/no-internal-modules": [
-      //   "off"
-      // ],
-      // "import/no-mutable-exports": [
-      //   "error"
-      // ],
-      // "import/no-named-as-default": [
-      //   "error"
-      // ],
-      // "import/no-named-as-default-member": [
-      //   "error"
-      // ],
-      // "import/no-named-default": [
-      //   "error"
-      // ],
-      // "import/no-named-export": [
-      //   "off"
-      // ],
-      // "import/no-namespace": [
-      //   "off"
-      // ],
-      // "import/no-nodejs-modules": [
-      //   "off"
-      // ],
-      // "import/no-relative-packages": [
-      //   "off"
-      // ],
-      // "import/no-relative-parent-imports": [
-      //   "off"
-      // ],
-      // "import/no-restricted-paths": [
-      //   "off"
-      // ],
-      // "import/no-self-import": [
-      //   "error"
-      // ],
-      // "import/no-unassigned-import": [
-      //   "off"
-      // ],
-      // "import/no-unresolved": [
-      //   "off"
-      // ],
-      // "import/no-unused-modules": [
-      //   "off"
-      // ],
-      // "import/no-useless-path-segments": [
-      //   "error"
-      // ],
-      // "import/no-webpack-loader-syntax": [
-      //   "error"
-      // ],
-      // "import/order": [
-      //   "error",
-      //   {
-      //     "alphabetize": {
-      //       "caseInsensitive": true,
-      //       "order": "asc"
-      //     }
-      //   }
-      // ],
-      // "import/prefer-default-export": [
-      //   "off"
-      // ],
-      // "import/unambiguous": [
-      //   "error"
-      // ],
+      "import/avoid-barrel-files": "off",
+      "import/avoid-importing-barrel-files": "off",
+      "import/avoid-namespace-import": "off",
+      "import/avoid-re-export-all": "off",
+      "import/consistent-type-specifier-style": "off",
+      "import/default": "error",
+      "import/dynamic-import-chunkname": "off",
+      "import/export": "error",
+      "import/exports-last": "off",
+      "import/extensions": "off",
+      "import/first": "error",
+      "import/group-exports": "off",
+      "import/max-dependencies": [
+        "error",
+        {
+          "ignoreTypeImports": false,
+          "max": 20
+        }
+      ],
+      "import/named": "off",
+      "import/namespace": "error",
+      "import/newline-after-import": "error",
+      "import/no-absolute-path": "off",
+      "import/no-amd": "error",
+      "import/no-anonymous-default-export": "error",
+      "import/no-commonjs": "error",
+      "import/no-cycle": "error",
+      "import/no-default-export": "off",
+      "import/no-deprecated": "off",
+      "import/no-duplicates": "error",
+      "import/no-dynamic-require": "off",
+      "import/no-empty-named-blocks": "error",
+      "import/no-extraneous-dependencies": "error",
+      "import/no-import-module-exports": "error",
+      "import/no-internal-modules": "off",
+      "import/no-mutable-exports": "error",
+      "import/no-named-as-default": "error",
+      "import/no-named-as-default-member": "error",
+      "import/no-named-default": "error",
+      "import/no-named-export": "off",
+      "import/no-namespace": "off",
+      "import/no-nodejs-modules": "off",
+      "import/no-relative-packages": "off",
+      "import/no-relative-parent-imports": "off",
+      "import/no-rename-default": "off",
+      "import/no-restricted-paths": "off",
+      "import/no-self-import": "error",
+      "import/no-self-package-import": "error",
+      "import/no-unassigned-import": "off",
+      "import/no-unresolved": "off",
+      "import/no-unused-modules": "off",
+      "import/no-useless-path-segments": "error",
+      "import/no-webpack-loader-syntax": "error",
+      "import/order": [
+        "error",
+        {
+          "alphabetize": {
+            "caseInsensitive": true,
+            "order": "asc"
+          }
+        }
+      ],
+      "import/prefer-default-export": "off",
+      "import/prefer-namespace-import": "off",
+      "import/unambiguous": "error",
       "init-declarations": "off",
+      "logical-assignment-operators": [
+        "error",
+        "always",
+        {
+          "enforceForIfStatements": true
+        }
+      ],
       "max-classes-per-file": [
         "error",
         1
@@ -620,6 +559,7 @@ export default defineConfig(
       "no-cond-assign": "error",
       "no-console": "error",
       "no-const-assign": "error",
+      "no-constant-binary-expression": "error",
       "no-constant-condition": "error",
       "no-constructor-return": "error",
       "no-continue": "off",
@@ -632,6 +572,7 @@ export default defineConfig(
       "no-dupe-else-if": "error",
       "no-dupe-keys": "error",
       "no-duplicate-case": "error",
+      "no-duplicate-imports": "off",
       "no-else-return": "error",
       "no-empty": "off",
       "no-empty-character-class": "error",
@@ -657,6 +598,7 @@ export default defineConfig(
       "no-implicit-globals": "error",
       "no-implied-eval": "off",
       "no-import-assign": "error",
+      "no-inline-comments": "off",
       "no-inner-declarations": "error",
       "no-invalid-regexp": "error",
       "no-invalid-this": "off",
@@ -697,6 +639,7 @@ export default defineConfig(
       "no-restricted-syntax": "off",
       "no-return-assign": "off",
       "no-script-url": "error",
+      "no-secrets/no-pattern-match": "off",
       "no-secrets/no-secrets": [
         "error",
         {
@@ -716,6 +659,7 @@ export default defineConfig(
       "no-ternary": "off",
       "no-this-before-super": "error",
       "no-throw-literal": "off",
+      "no-unassigned-vars": "error",
       "no-undef": "off",
       "no-undef-init": "error",
       "no-undefined": "off",
@@ -813,7 +757,17 @@ export default defineConfig(
         }
       ],
       "promise/param-names": "error",
+      "promise/prefer-await-to-callbacks": "off",
+      "promise/prefer-await-to-then": "off",
       "promise/prefer-catch": "warn",
+      "promise/spec-only": [
+        "error",
+        {
+          "allowedMethods": [
+            "try"
+          ]
+        }
+      ],
       "promise/valid-params": "warn",
       "radix": "error",
       "require-atomic-updates": "error",
@@ -890,6 +844,7 @@ export default defineConfig(
         }
       ],
       "@angular-eslint/template/no-interpolation-in-attributes": "error",
+      "@angular-eslint/template/no-multi-token-class-key": "error",
       "@angular-eslint/template/no-negated-async": "off",
       "@angular-eslint/template/no-nested-tags": "error",
       "@angular-eslint/template/no-non-null-assertion": "error",
@@ -901,6 +856,7 @@ export default defineConfig(
       "@angular-eslint/template/prefer-class-binding": "error",
       "@angular-eslint/template/prefer-contextual-for-variables": "error",
       "@angular-eslint/template/prefer-control-flow": "error",
+      "@angular-eslint/template/prefer-let-for-async-pipe": "error",
       "@angular-eslint/template/prefer-ngsrc": "off",
       "@angular-eslint/template/prefer-self-closing-tags": "error",
       "@angular-eslint/template/prefer-static-string-properties": "error",
