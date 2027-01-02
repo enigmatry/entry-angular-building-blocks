@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { EntryPermissionDirective, EntryPermissionService } from '@enigmatry/entry-components/permissions';
 import { PermissionExampleService } from './permission.service';
+import { EntryPermissionDirective, EntryPermissionService } from '@enigmatry/entry-components/permissions';
 
 @Component({
     selector: 'app-permissions-example',

@@ -6,9 +6,6 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import { FormlyModule } from '@ngx-formly/core';
 import { FormlyMaterialModule } from '@ngx-formly/material';
 import { FormlyMatDatepickerModule } from '@ngx-formly/material/datepicker';
-import { FormlyAutocompleteModule } from '@enigmatry/entry-form/autocomplete';
-import { ENTRY_CKEDITOR_OPTIONS, FormlyCkeditorModule } from '@enigmatry/entry-form/ckeditor';
-import { FormlyDateTimePickerModule } from '@enigmatry/entry-form/date-time-picker';
 import { SharedModule } from '../../shared/shared.module';
 import { CheckboxExampleComponent } from './checkbox/checkbox-example.component';
 import { DateTimePickerExampleComponent } from './date-time-picker/date-time-picker-example.component';
@@ -19,6 +16,9 @@ import { RadioExampleComponent } from './radio/radio-example.component';
 import { RichTextExampleComponent } from './rich-text/rich-text-example.component';
 import { SelectExampleComponent } from './select/select-example.component';
 import { TextareaExampleComponent } from './textarea/textarea-example.component';
+import { FormlyAutocompleteModule } from '@enigmatry/entry-form/autocomplete';
+import { ENTRY_CKEDITOR_OPTIONS, FormlyCkeditorModule } from '@enigmatry/entry-form/ckeditor';
+import { FormlyDateTimePickerModule } from '@enigmatry/entry-form/date-time-picker';
 
 @NgModule({
   declarations: [

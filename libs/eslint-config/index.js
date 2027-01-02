@@ -423,7 +423,7 @@ export default defineConfig(
       "import/avoid-namespace-import": "off",
       "import/avoid-re-export-all": "off",
       "import/consistent-type-specifier-style": "off",
-      "import/default": "off",
+      "import/default": "error",
       "import/dynamic-import-chunkname": "off",
       "import/export": "error",
       "import/exports-last": "off",
@@ -438,18 +438,13 @@ export default defineConfig(
         }
       ],
       "import/named": "off",
-      "import/namespace": "off",
+      "import/namespace": "error",
       "import/newline-after-import": "error",
       "import/no-absolute-path": "off",
       "import/no-amd": "error",
       "import/no-anonymous-default-export": "error",
       "import/no-commonjs": "error",
-      "import/no-cycle": [
-        "error",
-        {
-          "ignoreExternal": true
-        }
-      ],
+      "import/no-cycle": "error",
       "import/no-default-export": "off",
       "import/no-deprecated": "off",
       "import/no-duplicates": "error",
@@ -459,8 +454,8 @@ export default defineConfig(
       "import/no-import-module-exports": "error",
       "import/no-internal-modules": "off",
       "import/no-mutable-exports": "error",
-      "import/no-named-as-default": "off",
-      "import/no-named-as-default-member": "off",
+      "import/no-named-as-default": "error",
+      "import/no-named-as-default-member": "error",
       "import/no-named-default": "error",
       "import/no-named-export": "off",
       "import/no-namespace": "off",
@@ -482,20 +477,12 @@ export default defineConfig(
           "alphabetize": {
             "caseInsensitive": true,
             "order": "asc"
-          },
-          "groups": [
-            "builtin",
-            "external",
-            "internal",
-            "parent",
-            "sibling",
-            "index"
-          ]
+          }
         }
       ],
       "import/prefer-default-export": "off",
       "import/prefer-namespace-import": "off",
-      "import/unambiguous": "off",
+      "import/unambiguous": "error",
       "init-declarations": "off",
       "logical-assignment-operators": [
         "error",

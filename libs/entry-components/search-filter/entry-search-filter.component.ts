@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSign
 import { Field, FieldTree, ValidationError, form, FormField, FormRoot } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MatError } from '@angular/material/form-field';
-import { EntryButtonDirective } from '@enigmatry/entry-components/button';
 import { AutocompleteSearchFilterComponent } from './autocomplete/autocomplete-search-filter.component';
 import { AutocompleteSearchFilter } from './autocomplete/autocomplete-search-filter.model';
 import { ControlType } from './control-type';
@@ -27,6 +26,7 @@ import { SelectSearchFilterComponent } from './select/select-search-filter.compo
 import { SelectSearchFilter } from './select/select-search-filter.model';
 import { TextSearchFilterComponent } from './text/text-search-filter.component';
 import { TextSearchFilter } from './text/text-search-filter.model';
+import { EntryButtonDirective } from '@enigmatry/entry-components/button';
 
 /**
  * Entry SearchFilter component.

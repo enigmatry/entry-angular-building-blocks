@@ -1,8 +1,8 @@
 import { Service } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
-import { IValidationProblemDetails } from '@enigmatry/entry-components/validation';
 import { UserSearchParams } from './user-search-params';
 import { User, LIST_OF_USERS } from './users';
+import { IValidationProblemDetails } from '@enigmatry/entry-components/validation';
 
 /**
  * A service that provides some example user data to help showcase the filtering.

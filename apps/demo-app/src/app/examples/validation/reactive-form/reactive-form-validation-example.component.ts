@@ -4,6 +4,7 @@ import { AbstractControl, FormBuilder, FormControl, FormGroup, Validators, React
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
+import { ValidationService } from '../validation.service';
 import { EntryButtonDirective } from '@enigmatry/entry-components/button';
 import { ScrollToInvalidControlDirective } from '@enigmatry/entry-components/common';
 import {
@@ -13,7 +14,6 @@ import {
   EntryFormErrorsComponent,
   provideEntryValidationConfig
 } from '@enigmatry/entry-components/validation';
-import { ValidationService } from '../validation.service';
 
 @Component({
   selector: 'app-reactive-form-validation-example',

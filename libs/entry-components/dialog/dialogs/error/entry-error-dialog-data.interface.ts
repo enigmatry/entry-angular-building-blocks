@@ -1,5 +1,5 @@
-import { IValidationProblemDetails } from '@enigmatry/entry-components/validation';
 import { EntryAlertDialogData } from '../alert/entry-alert-dialog-data.interface';
+import { IValidationProblemDetails } from '@enigmatry/entry-components/validation';
 
 /**
  * Error dialog data: the errors are listed below the optional message.

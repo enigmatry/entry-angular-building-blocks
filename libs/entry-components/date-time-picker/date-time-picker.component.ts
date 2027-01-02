@@ -10,11 +10,11 @@ import { MatError, MatFormField, MatHint, MatLabel, MatSuffix } from '@angular/m
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { skip } from 'rxjs';
-import { ENTRY_MAT_DATE_TIME_FORMATS, EntryDateTimeAdapter } from '@enigmatry/entry-components/common';
-import { EntryDisplayControlValidationDirective } from '@enigmatry/entry-components/validation';
 import { ENTRY_DATE_TIME_PICKER_CONFIG, EntryDateTimePickerConfig } from './date-time-picker-config.model';
 import { EntryDateTimePickerControls } from './date-time-picker-controls';
 import { EntryTimePickerComponent } from './time-picker.component';
+import { ENTRY_MAT_DATE_TIME_FORMATS, EntryDateTimeAdapter } from '@enigmatry/entry-components/common';
+import { EntryDisplayControlValidationDirective } from '@enigmatry/entry-components/validation';
 
 @Component({
     selector: 'entry-date-time-picker',
